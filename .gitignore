@@ -4,3 +4,6 @@ backups/
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+.venv/
+__pycache__/

@@ -17,7 +17,8 @@ spec:
             severity: critical
           annotations:
             summary: "Backend deployment has no available replica"
-            description: "Backend 2 dakikadir 0 hazir replikaya sahip; kullanici istekleri 502 aliyor."
+            description: "The backend has had no ready replica for 2 minutes, requests to the API fail."
+            runbook_url: "https://github.com/emrearabacioglu/devops-case/blob/main/docs/runbooks/backend-unavailable.md"
 
         - alert: MongoDBUnavailable
           expr: |
@@ -28,7 +29,8 @@ spec:
             severity: critical
           annotations:
             summary: "MongoDB pod is not ready"
-            description: "MongoDB 2 dakikadir Ready degil; tum CRUD akisi ve ETL durur."
+            description: "MongoDB has not been ready for 2 minutes, records and the ETL stand still."
+            runbook_url: "https://github.com/emrearabacioglu/devops-case/blob/main/docs/runbooks/mongodb-unavailable.md"
 
         - alert: ETLJobFailed
           expr: kube_job_status_failed{job_name=~".*-etl-job-.*"} > 0
@@ -37,7 +39,8 @@ spec:
             severity: warning
           annotations:
             summary: "ETL CronJob run failed"
-            description: "ETL Job'i hata ile bitti; GitHub repo verisi guncellenmiyor."
+            description: "A run of the ETL ended with an error, the repositories are not up to date."
+            runbook_url: "https://github.com/emrearabacioglu/devops-case/blob/main/docs/runbooks/etl-job-failed.md"
 
         - alert: ETLNoSuccessfulRun
           expr: time() - max(kube_job_status_completion_time{job_name=~".*-etl-job-.*"}) > 7200
@@ -46,4 +49,5 @@ spec:
             severity: warning
           annotations:
             summary: "ETL has not completed successfully for 2 hours"
-            description: "ETL saatlik calismali; son basarili tamamlanma 2 saatten eski."
+            description: "The ETL should run every hour, its last successful run is more than 2 hours old."
+            runbook_url: "https://github.com/emrearabacioglu/devops-case/blob/main/docs/runbooks/etl-no-successful-run.md"

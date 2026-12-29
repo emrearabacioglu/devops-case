@@ -1,0 +1,42 @@
+[
+  {
+    "question": "BackendUnavailable: Backend deployment has no available replica",
+    "runbook": "backend-unavailable.md"
+  },
+  {
+    "question": "MongoDBUnavailable: MongoDB pod is not ready",
+    "runbook": "mongodb-unavailable.md"
+  },
+  {
+    "question": "ETLJobFailed: ETL CronJob run failed",
+    "runbook": "etl-job-failed.md"
+  },
+  {
+    "question": "ETLNoSuccessfulRun: ETL has not completed successfully for 2 hours",
+    "runbook": "etl-no-successful-run.md"
+  },
+  {
+    "question": "The page opens but the record list is empty and the API answers 503",
+    "runbook": "backend-unavailable.md"
+  },
+  {
+    "question": "The new version was deployed ten minutes ago and the API is down, how do I go back?",
+    "runbook": "backend-unavailable.md"
+  },
+  {
+    "question": "The database pod is Pending, its events mention the availability zone",
+    "runbook": "mongodb-unavailable.md"
+  },
+  {
+    "question": "GitHub refuses our requests with 403",
+    "runbook": "etl-job-failed.md"
+  },
+  {
+    "question": "No new import has started since this morning, one job has been active for hours",
+    "runbook": "etl-no-successful-run.md"
+  },
+  {
+    "question": "Somebody deleted a collection by mistake, how do we get the data back?",
+    "runbook": "mongodb-restore.md"
+  }
+]
