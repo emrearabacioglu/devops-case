@@ -1,6 +1,6 @@
 # MERN app and Python ETL on EKS, deployed by a Jenkins pipeline
 
-**Technologies:** AWS (EKS, VPC, EBS, Elastic Load Balancing, S3), Terraform, Kubernetes, Helm, ingress-nginx, Jenkins, Docker, Docker Hub, Cypress, Prometheus Operator rules, MongoDB (`mongodump`, `mongorestore`), Node.js (Express), React, Python, PostgreSQL with pgvector, Claude
+**Technologies:** AWS (EKS, VPC, EBS, Elastic Load Balancing, S3), Terraform, Kubernetes, Helm, ingress-nginx, Jenkins, Docker, Docker Hub, Cypress, Prometheus Operator rules, MongoDB (`mongodump`, `mongorestore`), Node.js (Express), React, Python, PostgreSQL with pgvector, MCP, AI Connect, Claude
 
 A React and Express app with a MongoDB database, and a Python ETL that reads repositories from the GitHub API every hour, on an EKS cluster. A Jenkins pipeline builds the three images, creates the cluster with Terraform, deploys everything with one Helm chart and tests the app in a browser at its public address. If that test fails, the release is rolled back.
 
@@ -50,7 +50,9 @@ Each alert has a runbook with the causes and the commands: [`docs/runbooks`](./d
 
 ### Runbook assistant
 
-A RAG assistant in [`runbook-assistant/`](./runbook-assistant) finds the right runbook for an alert and writes the steps to take, with the commands and the source. The runbooks are stored in PostgreSQL with pgvector and searched by meaning and by word.
+A RAG assistant in [`runbook-assistant/`](./runbook-assistant) finds the right runbook for an alert and writes the steps to take, with the commands and the source. The runbooks are stored in PostgreSQL with pgvector and searched by meaning and by word. It works in the terminal and in a chat page built with [AI Connect](https://github.com/tensorpass/aiconnect), which reaches the runbooks through an MCP server.
+
+![The chat answers a 403 from GitHub with the steps of the right runbook](./docs/images/runbook-chat.png)
 
 ```bash
 python assistant.py ask "BackendUnavailable: Backend deployment has no available replica"

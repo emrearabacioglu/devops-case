@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runbook assistant</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.30/dist/aiconnect-elements.js" data-site-key="tpk_zUXDwB4tcG0IKZfeFDSalEv1" defer></script>
+    <style>
+      body { margin: 0; background: var(--aic-ground, #fff); color: var(--aic-ink, #1f2937); font-family: system-ui, sans-serif; }
+      main { display: grid; gap: 16px; max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { margin: 0; font-size: 32px; }
+      p { margin: 0; color: var(--aic-muted, #5b6675); font-size: 17px; line-height: 1.5; }
+      aiconnect-chat { --aic-inline-height: 640px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Runbook assistant</h1>
+      <p>Paste an alert or describe the problem. The chat finds the right runbook and answers with the steps, on your own AI account.</p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Runbook assistant" credit
+        system="You help the engineer on call for a MERN application on EKS. Before each answer, call search_runbooks with the alert or the problem, then read_runbook for the runbook that fits. Answer only from the runbooks: what is wrong, then the steps with their commands, short enough to follow during an incident. Name the runbook you used. If no runbook fits, say so. You cannot run commands."
+        suggestions='["BackendUnavailable: Backend deployment has no available replica", "GitHub refuses our requests with 403", "Somebody deleted a collection by mistake"]'
+        tool-labels='{"search_runbooks": "Searching the runbooks", "read_runbook": "Reading the runbook"}'></aiconnect-chat>
+    </main>
+  </body>
+</html>
